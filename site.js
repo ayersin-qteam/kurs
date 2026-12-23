@@ -16,3 +16,8 @@ for (const box of document.querySelectorAll('.player[data-video]')) {
     active = () => box.replaceChildren(...cover);
   });
 }
+// Пока YouTube обрабатывает новое видео, кадра из него нет и приходит серая заглушка 120×90: берём обычную обложку
+for (const img of document.querySelectorAll('img[src$="/hq2.jpg"]')) {
+  const check = () => { if (img.naturalWidth === 120) img.src = img.src.replace('hq2.jpg', 'hqdefault.jpg'); };
+  if (img.complete) check(); else img.addEventListener('load', check, { once: true });
+}
